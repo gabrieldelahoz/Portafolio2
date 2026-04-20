@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DGraphic — Diseño Gráfico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ── MODAL CON CARRUSEL ── -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+      <!-- Carrusel izquierdo -->
+      <div class="modal-carousel">
+        <div class="carousel-track" id="carousel-track"></div>
+        <button class="carousel-btn prev" onclick="prevSlide()" aria-label="Anterior">&#8592;</button>
+        <button class="carousel-btn next" onclick="nextSlide()" aria-label="Siguiente">&#8594;</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+
+      <!-- Info derecha -->
+      <div class="modal-info">
+        <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">&#10005;</button>
+        <div>
+          <p class="modal-category" id="modal-category"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-tags" id="modal-tags"></div>
+        </div>
+        <div>
+          <div class="modal-meta">
+            <div class="modal-meta-item">
+              <p class="modal-meta-label">Cliente</p>
+              <p class="modal-meta-value" id="modal-client"></p>
+            </div>
+            <div class="modal-meta-item">
+              <p class="modal-meta-label">Año</p>
+              <p class="modal-meta-value" id="modal-year"></p>
+            </div>
+          </div>
+          <a href="#contact" class="modal-cta" onclick="closeModal()">Proyecto similar &#8594;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#hero" class="nav-logo">STUDIO<span style="color:var(--coral)">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#work">Trabajo</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Diseñador Gráfico · Barranquilla</p>
+      <h1 class="hero-title">
+        Diseño<br>que<br><span class="accent">Habla</span>
+      </h1>
+      <p class="hero-subtitle">Creo identidades visuales y experiencias gráficas que conectan marcas con personas. Branding, editorial, ilustración — con propósito y carácter.</p>
+      <a href="#work" class="hero-cta">Ver proyectos <span class="hero-cta-arrow">&#8594;</span></a>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">60+</span>
+          <span class="stat-label">Proyectos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">8</span>
+          <span class="stat-label">Años</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">40+</span>
+          <span class="stat-label">Clientes</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-shape-container">
+        <div class="hero-big-circle"></div>
+        <div class="hero-medium-circle"></div>
+      </div>
+      <p class="hero-text-rotate">Creatividad · Propósito · Impacto</p>
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span>Branding</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Identidad Visual</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Editorial</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Packaging</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Tipografía</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Ilustración</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Motion Graphics</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Branding</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Identidad Visual</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Editorial</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Packaging</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Tipografía</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Ilustración</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Motion Graphics</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-block-main">
+        <div class="about-block-main-label">STUDIO</div>
+      </div>
+      <div class="about-block-accent"></div>
+      <div class="about-block-outline"></div>
+      <div class="about-tag">Disponible para proyectos</div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Sobre mí</p>
+      <h2 class="section-title reveal">El diseño<br>es pensar<br>visualmente</h2>
+      <p class="about-lead reveal">Soy un diseñador gráfico con <strong>pasión por crear identidades memorables</strong> y comunicación visual que genera impacto real.</p>
+      <p class="about-body reveal">Mi proceso combina estrategia, estética y narrativa. Cada proyecto nace de entender profundamente a la marca y su audiencia — el resultado visual es solo la culminación de ese trabajo previo.</p>
+      <div class="skills-grid reveal">
+        <div class="skill-item"><span class="skill-bullet"></span>Branding</div>
+        <div class="skill-item"><span class="skill-bullet"></span>Identidad Visual</div>
+        <div class="skill-item"><span class="skill-bullet"></span>Editorial</div>
+        <div class="skill-item"><span class="skill-bullet"></span>Packaging</div>
+        <div class="skill-item"><span class="skill-bullet"></span>Tipografía</div>
+        <div class="skill-item"><span class="skill-bullet"></span>Ilustración</div>
+        <div class="skill-item"><span class="skill-bullet"></span>UI Design</div>
+        <div class="skill-item"><span class="skill-bullet"></span>Motion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WORK ── -->
+  <section id="work" style="padding-left:0; padding-right:0;">
+    <div class="work-header reveal">
+      <div>
+        <p class="section-label" style="padding-left:3rem;">Portafolio</p>
+        <h2 class="section-title" style="padding-left:3rem;">Proyectos<br>Selectos</h2>
+      </div>
+      <div class="filter-row" style="padding-right:3rem;">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterProjects('branding', this)">Branding</button>
+        <button class="filter-btn" onclick="filterProjects('editorial', this)">Editorial</button>
+        <button class="filter-btn" onclick="filterProjects('web', this)">Web</button>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+
+      <!-- Nexus -->
+      <div class="project-card col-7" data-cat="branding" onclick="openModal('nexus')">
+        <div class="project-thumb">
+          <div class="project-bg" style="background:#1a1a2e;">
+            <svg viewBox="0 0 400 300" class="card-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="160" cy="150" r="90" fill="#0033ff" opacity="0.9"/>
+              <circle cx="240" cy="150" r="90" fill="#ff4d2e" opacity="0.7"/>
+              <rect x="60" y="200" width="280" height="2" fill="#c8ff00" opacity="0.5"/>
+              <text x="200" y="145" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#f5f2ec" opacity="0.9">NEXUS</text>
+              <text x="200" y="168" text-anchor="middle" font-family="monospace" font-size="9" fill="#c8ff00" letter-spacing="4">BRAND IDENTITY</text>
+            </svg>
+          </div>
+          <div class="project-overlay">
+            <span class="project-overlay-text">Ver proyecto &#8594;</span>
+            <span class="project-overlay-sub">3 slides de proceso</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Branding · 2024</p>
+          <p class="project-name">Nexus — Identidad Corporativa</p>
+        </div>
+      </div>
+
+      <!-- Forma -->
+      <div class="project-card col-5" data-cat="editorial" onclick="openModal('forma')">
+        <div class="project-thumb">
+          <div class="project-bg" style="background:#c8ff00;">
+            <svg viewBox="0 0 280 220" class="card-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="20" width="200" height="180" fill="#f5f2ec"/>
+              <rect x="40" y="20" width="200" height="60" fill="#0d0d0d"/>
+              <text x="60" y="58" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#c8ff00">FORMA</text>
+              <rect x="55" y="95" width="170" height="3" fill="#ff4d2e"/>
+              <rect x="55" y="108" width="120" height="2" fill="#ddd"/>
+              <rect x="55" y="118" width="140" height="2" fill="#ddd"/>
+              <rect x="55" y="128" width="100" height="2" fill="#ddd"/>
+              <rect x="55" y="150" width="60" height="30" fill="#0033ff"/>
+              <text x="85" y="170" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8ff00">VOL 3</text>
+            </svg>
+          </div>
+          <div class="project-overlay">
+            <span class="project-overlay-text">Ver proyecto &#8594;</span>
+            <span class="project-overlay-sub">3 slides de proceso</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Editorial · 2024</p>
+          <p class="project-name">Forma Magazine — Diseño Editorial</p>
+        </div>
+      </div>
+
+      <!-- Orbita -->
+      <div class="project-card col-4" data-cat="web" onclick="openModal('orbita')">
+        <div class="project-thumb">
+          <div class="project-bg" style="background:#0033ff;">
+            <svg viewBox="0 0 240 200" class="card-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="15" width="200" height="130" rx="6" fill="#0d0d0d"/>
+              <rect x="20" y="15" width="200" height="22" rx="0" fill="#1a1a1a"/>
+              <circle cx="36" cy="26" r="4" fill="#ff4d2e"/>
+              <circle cx="50" cy="26" r="4" fill="#c8ff00"/>
+              <circle cx="64" cy="26" r="4" fill="#0033ff"/>
+              <rect x="30" y="50" width="80" height="6" rx="3" fill="#c8ff00"/>
+              <rect x="30" y="65" width="120" height="3" rx="2" fill="#333"/>
+              <rect x="30" y="75" width="100" height="3" rx="2" fill="#333"/>
+              <rect x="30" y="90" width="55" height="22" rx="0" fill="#ff4d2e"/>
+              <text x="57" y="105" text-anchor="middle" font-family="monospace" font-size="7" fill="#f5f2ec">VER MÁS</text>
+              <rect x="140" y="50" width="65" height="65" rx="0" fill="#222"/>
+              <circle cx="172" cy="82" r="20" fill="#0033ff" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="project-overlay">
+            <span class="project-overlay-text">Ver proyecto &#8594;</span>
+            <span class="project-overlay-sub">3 slides de proceso</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Web Design · 2023</p>
+          <p class="project-name">Orbita Studio — Web UI</p>
+        </div>
+      </div>
+
+      <!-- Terra -->
+      <div class="project-card col-8" data-cat="branding" onclick="openModal('terra')">
+        <div class="project-thumb">
+          <div class="project-bg" style="background:#ff4d2e;">
+            <svg viewBox="0 0 460 300" class="card-svg" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="80,250 230,40 380,250" fill="none" stroke="#0d0d0d" stroke-width="3"/>
+              <polygon points="80,250 230,40 380,250" fill="#0d0d0d" opacity="0.08"/>
+              <text x="230" y="155" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="38" fill="#0d0d0d">TERRA</text>
+              <text x="230" y="175" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d0d0d" letter-spacing="5" opacity="0.7">ARQUITECTURA · BOGOTÁ</text>
+              <line x1="60" y1="260" x2="400" y2="260" stroke="#0d0d0d" stroke-width="1" opacity="0.3"/>
+            </svg>
+          </div>
+          <div class="project-overlay">
+            <span class="project-overlay-text">Ver proyecto &#8594;</span>
+            <span class="project-overlay-sub">3 slides de proceso</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Branding · 2023</p>
+          <p class="project-name">Terra Arquitectura — Marca e Identidad</p>
+        </div>
+      </div>
+
+      <!-- Aura -->
+      <div class="project-card col-6" data-cat="branding" onclick="openModal('aura')">
+        <div class="project-thumb">
+          <div class="project-bg" style="background:#f5f2ec;">
+            <svg viewBox="0 0 360 270" class="card-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="90" y="40" width="90" height="130" rx="0" fill="#0033ff"/>
+              <rect x="180" y="40" width="90" height="130" rx="0" fill="#0d0d0d"/>
+              <rect x="90" y="40" width="180" height="35" fill="#c8ff00"/>
+              <text x="180" y="63" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="16" fill="#0d0d0d">AURA</text>
+              <text x="135" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="#f5f2ec" letter-spacing="2">ORGANIC</text>
+              <text x="135" y="135" text-anchor="middle" font-family="monospace" font-size="7" fill="#f5f2ec" letter-spacing="2">COFFEE</text>
+              <circle cx="225" cy="110" r="30" fill="none" stroke="#c8ff00" stroke-width="1.5"/>
+              <text x="225" y="116" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="14" fill="#c8ff00">100%</text>
+            </svg>
+          </div>
+          <div class="project-overlay">
+            <span class="project-overlay-text">Ver proyecto &#8594;</span>
+            <span class="project-overlay-sub">3 slides de proceso</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Packaging · 2024</p>
+          <p class="project-name">Aura Coffee — Packaging & Marca</p>
+        </div>
+      </div>
+
+      <!-- Pulso -->
+      <div class="project-card col-6" data-cat="editorial" onclick="openModal('pulso')">
+        <div class="project-thumb">
+          <div class="project-bg" style="background:#0d0d0d;">
+            <svg viewBox="0 0 360 270" class="card-svg" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="30" width="120" height="170" fill="#1a1a1a"/>
+              <rect x="200" y="30" width="120" height="170" fill="#1a1a1a"/>
+              <rect x="40" y="30" width="120" height="50" fill="#ff4d2e"/>
+              <text x="100" y="62" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#0d0d0d">PULSO</text>
+              <rect x="55" y="95" width="90" height="2" fill="#333"/>
+              <rect x="55" y="105" width="70" height="2" fill="#333"/>
+              <rect x="55" y="115" width="80" height="2" fill="#333"/>
+              <rect x="55" y="155" width="40" height="20" fill="#c8ff00"/>
+              <text x="75" y="169" text-anchor="middle" font-family="monospace" font-size="6" fill="#0d0d0d">N°12</text>
+              <rect x="200" y="30" width="120" height="170" fill="none" stroke="#c8ff00" stroke-width="1"/>
+              <text x="260" y="100" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="50" fill="#c8ff00" opacity="0.15">12</text>
+              <rect x="215" y="130" width="90" height="2" fill="#333"/>
+              <rect x="215" y="142" width="70" height="2" fill="#333"/>
+              <rect x="215" y="154" width="80" height="2" fill="#333"/>
+            </svg>
+          </div>
+          <div class="project-overlay">
+            <span class="project-overlay-text">Ver proyecto &#8594;</span>
+            <span class="project-overlay-sub">3 slides de proceso</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Editorial · 2023</p>
+          <p class="project-name">Pulso — Revista Cultural</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <p class="section-label reveal">Servicios</p>
+    <h2 class="section-title reveal">Lo que<br>hago</h2>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">01</div>
+        <h3 class="service-title">Branding & Identidad</h3>
+        <p class="service-desc">Construcción de marcas desde el concepto hasta la ejecución. Logotipos, sistemas visuales, guías de marca y todo lo que hace que una empresa sea reconocible.</p>
+        <div class="service-tags">
+          <span class="service-tag">Logotipo</span>
+          <span class="service-tag">Sistema visual</span>
+          <span class="service-tag">Brand guide</span>
+          <span class="service-tag">Naming</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <h3 class="service-title">Editorial & Print</h3>
+        <p class="service-desc">Revistas, libros, catálogos, reportes anuales. Diseño editorial que convierte el contenido en una experiencia visual que el lector no puede soltar.</p>
+        <div class="service-tags">
+          <span class="service-tag">Revistas</span>
+          <span class="service-tag">Catálogos</span>
+          <span class="service-tag">Libros</span>
+          <span class="service-tag">Afiches</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">03</div>
+        <h3 class="service-title">Digital & Web</h3>
+        <p class="service-desc">Diseño de interfaces web y aplicaciones con enfoque en la experiencia del usuario. Del wireframe al prototipo visual de alta fidelidad.</p>
+        <div class="service-tags">
+          <span class="service-tag">UI Design</span>
+          <span class="service-tag">Prototipado</span>
+          <span class="service-tag">Social media</span>
+          <span class="service-tag">Motion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section id="process">
+    <p class="section-label reveal">Proceso</p>
+    <h2 class="section-title reveal">Cómo<br>trabajo</h2>
+    <div class="process-grid">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Descubrimiento</h3>
+        <p class="step-desc">Entiendo profundamente el negocio, el público objetivo y los objetivos antes de dibujar una sola línea.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Estrategia</h3>
+        <p class="step-desc">Defino la dirección creativa con base en la investigación. Concepto, tono y referencias visuales claras.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Diseño</h3>
+        <p class="step-desc">Exploración y refinamiento hasta llegar a la solución que comunica exactamente lo correcto.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Entrega</h3>
+        <p class="step-desc">Archivos organizados, guías claras y soporte post-entrega. El proyecto vive mucho después de terminado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section id="testimonials">
+    <p class="section-label reveal" style="color:var(--ink);">Clientes</p>
+    <h2 class="section-title reveal">Lo que<br>dicen</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">El resultado superó todas nuestras expectativas. La identidad que creó para nuestra marca habla exactamente quiénes somos. Los clientes lo notan de inmediato.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-1">MR</div>
+          <div>
+            <p class="author-name">María Rodríguez</p>
+            <p class="author-role">CEO · Boutique Verde</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">El proceso fue increíblemente profesional y el diseño final de nuestra revista generó un aumento notable en suscriptores. Trabajar con él fue un placer total.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-2">CP</div>
+          <div>
+            <p class="author-name">Carlos Pineda</p>
+            <p class="author-role">Director · Cultura Magazine</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Rediseñó completamente nuestra presencia digital. El nuevo sitio web no solo se ve increíble — convierte. Las métricas hablan por sí solas.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar av-3">AL</div>
+          <div>
+            <p class="author-name">Andrea López</p>
+            <p class="author-role">Fundadora · Orion Tech</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="contact-left">
+      <p class="section-label reveal">Contacto</p>
+      <h2 class="contact-big reveal">Hablemos<br>de tu <span>proyecto</span></h2>
+      <p class="contact-intro reveal">Disponible para proyectos de branding, editorial y web. Trabajo con clientes en Colombia y América Latina.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:hola@studio.com" class="contact-link">
+          <div class="contact-link-icon">&#9993;</div>
+          hola@studio.com
+        </a>
+        <a href="tel:+573001234567" class="contact-link">
+          <div class="contact-link-icon">&#9990;</div>
+          +57 300 123 4567
+        </a>
+        <a href="#" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          LinkedIn / Behance
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <p class="section-label" style="color:#555; margin-bottom:2rem;">Cuéntame sobre tu proyecto</p>
+      <div class="form-group reveal reveal-delay-1">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-input" placeholder="Tu nombre completo">
+      </div>
+      <div class="form-group reveal reveal-delay-2">
+        <label class="form-label">Correo electrónico</label>
+        <input type="email" class="form-input" placeholder="tu@email.com">
+      </div>
+      <div class="form-group reveal reveal-delay-3">
+        <label class="form-label">Tipo de proyecto</label>
+        <input type="text" class="form-input" placeholder="Branding, editorial, web...">
+      </div>
+      <div class="form-group reveal reveal-delay-4">
+        <label class="form-label">Mensaje</label>
+        <textarea class="form-input" placeholder="Cuéntame sobre tu proyecto, timeline y presupuesto aproximado..."></textarea>
+      </div>
+      <button class="form-btn reveal" onclick="handleSubmit(this)">Enviar mensaje &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span class="footer-logo">STUDIO<span style="color:var(--coral)">.</span></span>
+    <span class="footer-copy">&#169; 2025 Studio. Todos los derechos reservados.</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-social">Behance</a>
+      <a href="#" class="footer-social">Instagram</a>
+      <a href="#" class="footer-social">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    /* Cierra modal al click en el backdrop (fuera del .modal) */
+    function handleBackdropClick(e) {
+      if (e.target === document.getElementById('modal-backdrop')) closeModal();
+    }
+  </script>
+
+</body>
+</html>
